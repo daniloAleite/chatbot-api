@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
-from src.core.config import PROJECT_NAME
+from src.core.config import API_V1_STR, PROJECT_NAME
+from src.api.router import api_router
 
 
 # -----------------------------------------------------------------
@@ -34,5 +35,7 @@ async def health_check():
     """
     return {"status": "ok", "message": f"Bem-vindo à API {PROJECT_NAME}"}
 
+# Inclui o router da API do agente
+app.include_router(api_router, prefix=API_V1_STR)
 
 print("✅ Aplicação FastAPI iniciada com sucesso.")
