@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+openai
+langchain
+langgraph
+langchain-openai
+langchain-community
+tavily-python
