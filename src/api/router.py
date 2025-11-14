@@ -3,6 +3,7 @@ from fastapi import APIRouter
 
 from src.api.schemas import AGentAskRequest, AgentAskResponse
 
+from src.services.agent_service import run_agent_graph
 # -----------------------------------------------------------------
 # 🎯 Documentação do Código (Router)
 # -----------------------------------------------------------------
@@ -36,7 +37,7 @@ async def ask_agent(
 
     print(F"Recebido pedido de pergunta: {request_data.request}")
 
-    response_text = f"Recebido tua pergunta: {request_data.request}"
+    final_response = run_agent_graph(request_data.request)
 
     # Devolve a resposta formatada como AgentAskResponse
-    return AgentAskResponse(response=response_text)
+    return AgentAskResponse(response=final_response)
